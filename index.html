@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#2f5d3a">
+<title>Forestal App</title>
+</head>
+<body style="margin:0;font-family:system-ui,sans-serif;background:#f6f8f5;color:#1d2620">
+<div id="m" style="text-align:center;margin-top:32vh;font-size:18px">&#127794;<br>Cargando Forestal App&hellip;</div>
+<script>
+/* Cargador de Forestal App. Este archivo no se modifica: la pantalla real vive en Apps Script.
+   Para actualizar la app solo se publica una nueva version en Apps Script. */
+var URL_APP = 'https:' + '\/\/script.google.com/macros/s/AKfycbwBQdQa2zvpWkA1Oq39Vj7i0isOCW_nu7gdBH-M3QB0Vl_G8ejfB_2F42F3JizSW1mK0g/exec';
+window.FA_API_URL = URL_APP;
+function mostrar(html) {
+  var pre = '<script>window.FA_API_URL=' + JSON.stringify(URL_APP) + ';<\/script>';
+  document.open();
+  document.write(html.replace('<head>', '<head>' + pre));
+  document.close();
+}
+function usarCopia(motivo) {
+  var copia = null;
+  try { copia = localStorage.getItem('fa_ui'); } catch (e) {}
+  if (copia) { mostrar(copia); return; }
+  document.getElementById('m').innerHTML = 'No se pudo cargar la app (' + motivo + ').<br>Revise la se&ntilde;al y vuelva a abrirla.<br><br><button onclick="location.reload()" style="font-size:18px;padding:12px 20px">Reintentar</button>';
+}
+fetch(URL_APP + '?ui=1&t=' + Date.now(), { cache: 'no-store' })
+  .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+  .then(function (html) {
+    if (html.indexOf('Forestal App') < 0 || html.indexOf('<head>') < 0) throw new Error('respuesta inesperada');
+    try { localStorage.setItem('fa_ui', html); } catch (e) {}
+    mostrar(html);
+  })
+  .catch(function (e) { usarCopia(e.message); });
+</script>
+</body>
+</html>
