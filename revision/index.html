@@ -2,42 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#2f5d3a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="4;url=../">
 <title>Revisi&oacute;n de Trozas</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icono-192.png">
-<link rel="apple-touch-icon" href="icono-iphone-180.png">
 </head>
 <body style="margin:0;font-family:system-ui,sans-serif;background:#f6f8f5;color:#1d2620">
-<div id="m" style="text-align:center;margin-top:32vh;font-size:18px"><img src="icono-192.png" width="96" height="96" alt=""><br>Cargando Revisi&oacute;n de Trozas&hellip;</div>
-<script>
-/* Cargador de Revision de Trozas. Este archivo no se modifica: la pantalla real vive en Apps Script.
-   Para actualizar la app solo se publica una nueva version en Apps Script. */
-var URL_APP = 'https:' + '\/\/script.google.com/macros/s/AKfycby2-66qijejCjktvM_7qn1OHruZ_j14vJ7eI0yfPt5nxkPhNW_Ti9EygalXqWY1PT7S/exec';
-window.FA_API_URL = URL_APP;
-/* Esta pagina comparte direccion con Forestal App: el prefijo rt_ evita que se mezclen las sesiones. */
-function mostrar(html) {
-  var pre = '<script>window.FA_API_URL=' + JSON.stringify(URL_APP) + ';window.FA_PREFIJO="rt_";<\/script>' +
-    '<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icono-192.png"><link rel="apple-touch-icon" href="icono-iphone-180.png">';
-  document.open();
-  document.write(html.replace('<head>', '<head>' + pre));
-  document.close();
-}
-function usarCopia(motivo) {
-  var copia = null;
-  try { copia = localStorage.getItem('rt_ui'); } catch (e) {}
-  if (copia) { mostrar(copia); return; }
-  document.getElementById('m').innerHTML = 'No se pudo cargar la app (' + motivo + ').<br>Revise la se&ntilde;al y vuelva a abrirla.<br><br><button onclick="location.reload()" style="font-size:18px;padding:12px 20px">Reintentar</button>';
-}
-fetch(URL_APP + '?ui=1&t=' + Date.now(), { cache: 'no-store' })
-  .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-  .then(function (html) {
-    if (html.indexOf('FA_PREFIJO') < 0 || html.indexOf('<head>') < 0) throw new Error('respuesta inesperada');
-    try { localStorage.setItem('rt_ui', html); } catch (e) {}
-    mostrar(html);
-  })
-  .catch(function (e) { usarCopia(e.message); });
-</script>
+<div style="text-align:center;margin:28vh 20px 0;font-size:18px"><img src="../icono-192.png" width="96" height="96" alt=""><p><b>Revisi&oacute;n de Trozas ahora est&aacute; dentro de Forestal App.</b><br>Entre con su mismo usuario y PIN.</p><p><a href="../" style="display:inline-block;background:#2f5d3a;color:#fff;padding:14px 22px;border-radius:10px;text-decoration:none">Abrir Forestal App</a></p></div>
 </body>
 </html>
