@@ -5,16 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#2f5d3a">
 <title>Forestal App</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-iphone-180.png">
 </head>
 <body style="margin:0;font-family:system-ui,sans-serif;background:#f6f8f5;color:#1d2620">
-<div id="m" style="text-align:center;margin-top:32vh;font-size:18px">&#127794;<br>Cargando Forestal App&hellip;</div>
+<div id="m" style="text-align:center;margin-top:32vh;font-size:18px"><img src="icono-192.png" width="96" height="96" alt=""><br>Cargando Forestal App&hellip;</div>
 <script>
 /* Cargador de Forestal App. Este archivo no se modifica: la pantalla real vive en Apps Script.
    Para actualizar la app solo se publica una nueva version en Apps Script. */
 var URL_APP = 'https:' + '\/\/script.google.com/macros/s/AKfycbwBQdQa2zvpWkA1Oq39Vj7i0isOCW_nu7gdBH-M3QB0Vl_G8ejfB_2F42F3JizSW1mK0g/exec';
 window.FA_API_URL = URL_APP;
 function mostrar(html) {
-  var pre = '<script>window.FA_API_URL=' + JSON.stringify(URL_APP) + ';<\/script>';
+  var pre = '<script>window.FA_API_URL=' + JSON.stringify(URL_APP) + ';<\/script>' +
+    '<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icono-192.png"><link rel="apple-touch-icon" href="icono-iphone-180.png">';
   document.open();
   document.write(html.replace('<head>', '<head>' + pre));
   document.close();
